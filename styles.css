@@ -872,22 +872,23 @@ body.dark .para-tag { color: #DDD6FE; background: rgba(167, 139, 250, 0.2); }
 
 /* Paragraph flowing mode */
 .passage-box.para-mode .passage-para {
-  text-align: left;
+  text-align: justify;
   margin-bottom: 14px;
-  text-indent: 1.6em;
+  text-indent: 0;
 }
 .passage-box.para-mode .para-tag {
   display: block;
   width: fit-content;
-  text-indent: 0;
   margin-bottom: 5px;
 }
 .passage-box.para-mode .passage-line {
   display: inline;
   margin: 0;
 }
-.passage-box.para-mode .passage-line.is-para-start .ln-text {
-  text-indent: 0;
+.passage-box.para-mode .passage-line.is-para-start::before {
+  content: "";
+  display: inline-block;
+  width: 2.2em;
 }
 .passage-box.para-mode .ln-num { display: none; }
 
