@@ -67,7 +67,7 @@ body {
   top: 0; left: 0; bottom: 0;
   display: flex;
   flex-direction: column;
-  z-index: 70;
+  z-index: 100;
   transition: transform 0.25s ease;
   overflow-y: auto;
 }
@@ -945,7 +945,7 @@ body.dark .para-tag { color: #DDD6FE; background: rgba(167, 139, 250, 0.2); }
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.55);
-  z-index: 65;
+  z-index: 90;
   backdrop-filter: blur(2px);
 }
 .sidebar-backdrop.open { display: block; }
@@ -954,7 +954,7 @@ body.dark .para-tag { color: #DDD6FE; background: rgba(167, 139, 250, 0.2); }
   display: none;
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  z-index: 45;
+  z-index: 40;
   background: var(--surface);
   border-top: 1px solid var(--border);
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
