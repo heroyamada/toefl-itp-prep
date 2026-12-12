@@ -608,6 +608,16 @@
     });
     document.getElementById("sidebarBackdrop")?.addEventListener("click", closeSidebar);
 
+    // Passage Line vs Paragraph mode toggle
+    document.querySelectorAll(".passage-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest(".passage-box");
+        if (!box) return;
+        const isPara = box.classList.toggle("para-mode");
+        btn.textContent = isPara ? "🔢 Mode Baris TOEFL" : "📄 Mode Paragraf";
+      });
+    });
+
     // Global mode toggle
     document.querySelectorAll(".mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {

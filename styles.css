@@ -816,18 +816,81 @@ body.dark .skill-badge.teal { color: #2DD4BF; }
   margin: 12px 0 16px 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.68;
+}
+.passage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(124, 58, 237, 0.3);
 }
 .passage-title {
   font-family: 'Segoe UI', sans-serif;
   font-weight: 800;
   font-size: 15px;
   color: #6D28D9;
-  margin-bottom: 8px;
+  margin: 0;
 }
 body.dark .passage-title { color: #C084FC; }
+.passage-mode-btn {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--surface);
+  color: #6D28D9;
+  border-color: #C4B5FD;
+}
+body.dark .passage-mode-btn { color: #C084FC; border-color: #6D28D9; }
+.passage-box.para-mode .passage-mode-btn {
+  background: #6D28D9;
+  color: #FFFFFF;
+  border-color: #6D28D9;
+}
+.passage-para {
+  margin-bottom: 12px;
+}
+.passage-para:last-child { margin-bottom: 0; }
+.para-tag {
+  font-family: 'Segoe UI', sans-serif;
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6D28D9;
+  background: rgba(124, 58, 237, 0.12);
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+body.dark .para-tag { color: #DDD6FE; background: rgba(167, 139, 250, 0.2); }
 .passage-line { display: flex; gap: 10px; margin-bottom: 2px; }
-.ln-num { font-family: Consolas, monospace; font-size: 11.5px; color: #7C3AED; min-width: 28px; text-align: right; user-select: none; }
+.passage-line.is-para-start .ln-text { text-indent: 1.4em; }
+.ln-num { font-family: Consolas, monospace; font-size: 11.5px; color: #7C3AED; min-width: 28px; text-align: right; user-select: none; flex-shrink: 0; }
+
+/* Paragraph flowing mode */
+.passage-box.para-mode .passage-para {
+  text-align: left;
+  margin-bottom: 14px;
+  text-indent: 1.6em;
+}
+.passage-box.para-mode .para-tag {
+  display: block;
+  width: fit-content;
+  text-indent: 0;
+  margin-bottom: 5px;
+}
+.passage-box.para-mode .passage-line {
+  display: inline;
+  margin: 0;
+}
+.passage-box.para-mode .passage-line.is-para-start .ln-text {
+  text-indent: 0;
+}
+.passage-box.para-mode .ln-num { display: none; }
+
 .passage-box img { max-width: 100%; height: auto; border-radius: 6px; background: #FFF; padding: 4px; }
 
 /* Flashcards */
