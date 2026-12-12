@@ -344,22 +344,122 @@
       }
 
       const pinBtn = card.querySelector(".yt-pin-btn");
+      const controls = card.querySelector(".yt-controls");
+      const head = card.querySelector(".yt-head");
+
+      // Add compact size toggle button (shown only when pinned)
+      let sizeBtn = card.querySelector(".yt-size-btn");
+      if (!sizeBtn && controls) {
+        sizeBtn = document.createElement("button");
+        sizeBtn.type = "button";
+        sizeBtn.className = "yt-btn yt-size-btn";
+        sizeBtn.textContent = "➖ Kecil";
+        sizeBtn.title = "Perkecil / Perbesar Mini-Player";
+        controls.insertBefore(sizeBtn, pinBtn ? pinBtn.nextSibling : null);
+      }
+
+      const clampPosition = () => {
+        if (!card.classList.contains("pinned") || !card.style.left) return;
+        const rect = card.getBoundingClientRect();
+        const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+        const curLeft = parseFloat(card.style.left) || 8;
+        const curTop = parseFloat(card.style.top) || 8;
+        card.style.left = Math.min(Math.max(8, curLeft), maxLeft) + "px";
+        card.style.top = Math.min(Math.max(8, curTop), maxTop) + "px";
+      };
+
+      const resetPinPos = (el) => {
+        el.classList.remove("pinned", "compact");
+        el.style.left = "";
+        el.style.top = "";
+        el.style.right = "";
+        el.style.bottom = "";
+        const pb = el.querySelector(".yt-pin-btn");
+        if (pb) { pb.classList.remove("active"); pb.textContent = "📌 Sematkan (Mini)"; }
+        const sb = el.querySelector(".yt-size-btn");
+        if (sb) sb.textContent = "➖ Kecil";
+      };
+
+      if (sizeBtn) {
+        sizeBtn.addEventListener("click", () => {
+          const isCompact = card.classList.toggle("compact");
+          sizeBtn.textContent = isCompact ? "➕ Besar" : "➖ Kecil";
+          requestAnimationFrame(clampPosition);
+        });
+      }
+
       if (pinBtn) {
         pinBtn.addEventListener("click", () => {
           const willPin = !card.classList.contains("pinned");
           // Unpin any other pinned player so only one floats at a time
           document.querySelectorAll(".yt-card.pinned").forEach(other => {
-            if (other !== card) {
-              other.classList.remove("pinned");
-              const ob = other.querySelector(".yt-pin-btn");
-              if (ob) { ob.classList.remove("active"); ob.textContent = "📌 Sematkan (Mini)"; }
-            }
+            if (other !== card) resetPinPos(other);
           });
-          card.classList.toggle("pinned", willPin);
-          pinBtn.classList.toggle("active", willPin);
-          pinBtn.textContent = willPin ? "📌 Lepas Pin" : "📌 Sematkan (Mini)";
+          if (willPin) {
+            card.classList.add("pinned");
+            pinBtn.classList.add("active");
+            pinBtn.textContent = "📌 Lepas Pin";
+            // Anchor initial position using explicit left/top so dragging is seamless
+            requestAnimationFrame(() => {
+              const r = card.getBoundingClientRect();
+              card.style.left = Math.max(8, r.left) + "px";
+              card.style.top = Math.max(8, r.top) + "px";
+              card.style.right = "auto";
+              card.style.bottom = "auto";
+            });
+          } else {
+            resetPinPos(card);
+          }
         });
       }
+
+      // Drag & Drop (Mouse + Touch via Pointer Events) on .yt-head when pinned
+      if (head) {
+        let dragging = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        head.addEventListener("pointerdown", (e) => {
+          if (!card.classList.contains("pinned")) return;
+          if (e.target.closest("button, a")) return;
+          dragging = true;
+          const r = card.getBoundingClientRect();
+          origLeft = r.left;
+          origTop = r.top;
+          startX = e.clientX;
+          startY = e.clientY;
+          card.style.left = origLeft + "px";
+          card.style.top = origTop + "px";
+          card.style.right = "auto";
+          card.style.bottom = "auto";
+          document.body.classList.add("dragging-yt");
+          head.setPointerCapture?.(e.pointerId);
+          e.preventDefault();
+        });
+
+        head.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const maxLeft = Math.max(8, window.innerWidth - card.offsetWidth - 8);
+          const maxTop = Math.max(8, window.innerHeight - card.offsetHeight - 8);
+          const nextLeft = Math.min(Math.max(8, origLeft + dx), maxLeft);
+          const nextTop = Math.min(Math.max(8, origTop + dy), maxTop);
+          card.style.left = nextLeft + "px";
+          card.style.top = nextTop + "px";
+        });
+
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          document.body.classList.remove("dragging-yt");
+          try { head.releasePointerCapture?.(e.pointerId); } catch (_) {}
+        };
+        head.addEventListener("pointerup", endDrag);
+        head.addEventListener("pointercancel", endDrag);
+      }
+
+      window.addEventListener("resize", clampPosition);
 
       card.querySelectorAll(".yt-track-btn").forEach(tbtn => {
         tbtn.addEventListener("click", () => {

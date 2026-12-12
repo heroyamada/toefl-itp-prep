@@ -411,17 +411,46 @@ select.timer-preset {
   position: fixed;
   bottom: 18px;
   right: 18px;
-  width: 390px;
-  max-width: calc(100vw - 32px);
+  width: 380px;
+  max-width: calc(100vw - 24px);
   margin: 0;
   padding: 10px 12px;
   z-index: 60;
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
 }
-.yt-card.pinned .yt-head { margin-bottom: 8px; gap: 6px; }
-.yt-card.pinned .yt-title { font-size: 12.5px; line-height: 1.3; }
+.yt-card.pinned.compact {
+  width: 260px;
+}
+.yt-card.pinned .yt-head {
+  margin-bottom: 8px;
+  gap: 6px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.yt-card.pinned .yt-head:active {
+  cursor: grabbing;
+}
+.yt-card.pinned .yt-title {
+  font-size: 12.5px;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.yt-card.pinned .yt-title::before {
+  content: "⋮⋮";
+  font-size: 14px;
+  letter-spacing: -1px;
+  color: var(--text-muted);
+  font-weight: 900;
+}
 .yt-card.pinned .yt-btn { font-size: 11px; padding: 4px 8px; }
 .yt-card.pinned .yt-note { display: none; }
+.yt-size-btn { display: none; }
+.yt-card.pinned .yt-size-btn { display: inline-flex; }
+body.dragging-yt { user-select: none; }
+body.dragging-yt .yt-frame-wrap iframe { pointer-events: none; }
 .yt-head {
   display: flex;
   flex-wrap: wrap;
@@ -933,22 +962,25 @@ body.dark .passage-title { color: #C084FC; }
     padding: 7px 12px;
   }
 
-  /* Prevent squished video when pinned on mobile: stay sticky & strictly 16:9 */
+  /* Floating draggable 16:9 mini-player on mobile too */
   .yt-card { padding: 11px 12px; }
   .yt-card.pinned {
-    position: sticky;
-    top: 8px;
+    position: fixed;
+    top: auto;
+    bottom: 68px;
+    right: 10px;
     left: auto;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    max-width: 100%;
+    width: 280px;
+    max-width: calc(100vw - 20px);
     padding: 8px 10px;
-    margin: 8px 0 14px 0;
-    z-index: 28;
+    margin: 0;
+    z-index: 60;
+  }
+  .yt-card.pinned.compact {
+    width: 210px;
   }
   .yt-card.pinned .yt-frame-wrap {
-    max-width: 310px;
+    max-width: 100%;
     margin: 0 auto;
     aspect-ratio: 16 / 9;
     height: auto;
